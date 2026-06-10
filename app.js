@@ -1,4 +1,8 @@
-const API_BASE = (localStorage.getItem("lp_api_base") || "http://localhost:8080").replace(/\/$/, "");
+const PRODUCTION_API_BASE = "https://felisede.up.railway.app";
+const DEFAULT_API_BASE = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://localhost:8080"
+  : PRODUCTION_API_BASE;
+const API_BASE = (localStorage.getItem("lp_api_base") || DEFAULT_API_BASE).replace(/\/$/, "");
 const envChip = document.getElementById("env-chip");
 const toastEl = document.getElementById("toast");
 const loginScreen = document.getElementById("login-screen");
