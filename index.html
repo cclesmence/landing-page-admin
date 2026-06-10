@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FELISEDE Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=General+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-locked">
+  <section class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form" autocomplete="off">
+      <div>
+        <span class="mono-badge">FELISEDE</span>
+        <h1>Admin Login</h1>
+        <p>Đăng nhập để quản lý form tư vấn.</p>
+      </div>
+      <div class="form-row">
+        <label>Username</label>
+        <input type="text" id="login-username" autocomplete="username" />
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" id="login-password" autocomplete="current-password" />
+      </div>
+      <p class="login-error" id="login-error">Sai username hoặc password.</p>
+      <button class="primary-btn" type="submit">Đăng nhập</button>
+    </form>
+  </section>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="mono-badge">FELISEDE</span>
+        <div>
+          <p class="brand-title">FELISEDE Form Admin</p>
+          <p class="brand-sub">Quản lý câu hỏi và lựa chọn của form tư vấn. Dữ liệu đồng bộ với landingPage-be.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="env-chip" id="env-chip">Disconnected</div>
+        <button class="ghost-btn" id="logout-btn" type="button">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="panel" id="submissions-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Câu trả lời khách hàng</p>
+            <h2>Yêu cầu tư vấn đã gửi</h2>
+          </div>
+          <div class="panel-actions">
+            <button class="ghost-btn" id="refresh-submissions">↻ Tải câu trả lời</button>
+          </div>
+        </div>
+        <div class="panel-body submissions-body">
+          <div class="submission-list" id="submission-list"></div>
+          <div class="submission-detail" id="submission-detail">
+            <div class="option-empty">Chọn một câu trả lời để xem chi tiết.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="options-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Bộ câu hỏi khảo sát</p>
+            <h2>Quản lý form tư vấn</h2>
+          </div>
+          <div class="panel-actions">
+            <button class="ghost-btn" id="refresh-options">↻ Tải lại</button>
+            <button class="primary-btn" id="save-option-items" disabled>Lưu lựa chọn</button>
+          </div>
+        </div>
+        <div class="panel-body options-body">
+          <aside class="option-groups">
+            <div class="option-groups-head">
+              <p>8 mục trên form</p>
+              <button class="ghost-btn" id="add-option-group" hidden>+ Nhóm mới</button>
+            </div>
+            <ul class="option-group-list" id="option-group-list"></ul>
+          </aside>
+          <div class="option-editor">
+            <div class="option-empty" id="option-empty-state">Chọn một field ở bên trái để chỉnh tiêu đề và danh sách lựa chọn.</div>
+            <div class="option-editor-content" id="option-editor-content">
+              <div class="option-group-fields">
+                <div class="option-editor-title">
+                  <div>
+                    <p class="panel-label" id="option-section-name">Mục</p>
+                    <h3 id="option-editor-heading">Field</h3>
+                  </div>
+                  <span class="badge" id="option-editor-type">input</span>
+                </div>
+                <div class="form-grid compact">
+                  <div class="form-row">
+                    <label>Mã field</label>
+                    <input type="text" id="option-group-slug" disabled />
+                  </div>
+                  <div class="form-row">
+                    <label>Kiểu chọn</label>
+                    <select id="option-group-multi">
+                      <option value="1">Cho phép chọn nhiều</option>
+                      <option value="0">Chỉ chọn một</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid compact">
+                  <div class="form-row">
+                    <label>Tên hiển thị</label>
+                    <input type="text" id="option-group-title" placeholder="Ví dụ: Phong cách thiết kế" />
+                  </div>
+                  <div class="form-row">
+                    <label>Mô tả</label>
+                    <input type="text" id="option-group-description" placeholder="Mô tả ngắn nếu cần" />
+                  </div>
+                </div>
+                <div class="option-group-actions">
+                  <button class="ghost-btn" id="save-option-group" disabled>Lưu thông tin nhóm</button>
+                </div>
+              </div>
+
+              <div class="option-items-head">
+                <div>
+                  <h3>Lựa chọn</h3>
+                  <p id="option-item-hint">Chỉ các cột cần thiết sẽ hiển thị cho field đang chọn.</p>
+                </div>
+                <button class="ghost-btn" id="add-option-item">+ Thêm lựa chọn</button>
+              </div>
+              <div class="option-item-list" id="option-item-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
